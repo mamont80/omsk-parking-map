@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Платные парковки Омска</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#171c25;background:#fff;font:16px/1.45 system-ui,sans-serif}
+main{display:grid;grid-template-columns:322px 1fr;height:100dvh}aside{z-index:500;display:flex;flex-direction:column;min-height:0;padding:24px 20px;box-shadow:0 0 16px #2222}
+h1{font-size:27px;line-height:1.13;letter-spacing:-.03em;margin:0 0 17px}
+input{width:100%;font:inherit;padding:10px 12px;border:1px solid #aeb8c6;border-radius:8px;margin:0 0 13px}
+.legend{font-size:14px;margin:0 0 4px;display:flex;align-items:center;gap:8px}.swatch{flex:none;width:24px;border-top:5px solid #d10d2a}.dash{border-top-style:dashed}
+small{display:block;color:#546072;font-size:13px;margin:10px 0}
+#list{overflow:auto;min-height:0;border-top:1px solid #dee4eb}button{width:100%;cursor:pointer;text-align:left;background:white;border:0;border-bottom:1px solid #e6e9ef;padding:9px 5px;color:inherit;font:inherit;font-size:14px}button:hover,button:focus-visible{background:#fff0f2}.num{display:inline-block;width:40px;color:#af0920;font-weight:700}
+#map{background:#e8ebee}a{color:#174f9d}footer{margin-top:11px;font-size:13px}
+@media(max-width:640px){main{grid-template-columns:1fr;grid-template-rows:minmax(0,32dvh) minmax(0,1fr)}aside{padding:10px 14px}h1{font-size:20px;margin:0 0 6px}input{padding:5px 8px;margin-bottom:5px}small,footer{margin:3px 0}.legend{margin:0;font-size:13px}}
+</style>
+<script defer src="vendor/leaflet.js"></script>
+<script defer src="map.js"></script>
+</head>
+<body><main>
+<aside aria-label="Парковочные зоны">
+<h1>Платные парковки Омска</h1>
+<input id="search" type="search" aria-label="Поиск по адресу или номеру зоны" placeholder="Адрес или номер зоны">
+<p class="legend"><span class="swatch"></span>Контуры городского сервиса</p>
+<p class="legend"><span class="swatch dash"></span>Примерное место по адресу</p>
+<small id="count" aria-live="polite">Загрузка парковок…</small>
+<div id="list"></div>
+<footer>Источники: таблица с адресами и <a href="https://parking-55.ru/parkings">«Парковки Омска»</a></footer>
+</aside>
+<div id="map" aria-label="Карта парковок"></div>
+</main></body></html>
